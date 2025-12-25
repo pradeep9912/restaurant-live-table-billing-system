@@ -1,0 +1,65 @@
+{
+  "info": {
+    "name": "Restaurant Live Table Order & Billing API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Tables",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/tables/"
+      }
+    },
+    {
+      "name": "Create Table",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"number\": 1, \"capacity\": 4 }"
+        },
+        "url": "http://127.0.0.1:8000/api/tables/"
+      }
+    },
+    {
+      "name": "Create Menu Item",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"Chicken Biryani\", \"category\": \"MAIN\", \"price\": 250, \"is_available\": true }"
+        },
+        "url": "http://127.0.0.1:8000/api/menu/"
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"table\": 1, \"items\": [{ \"menu_item\": 1, \"quantity\": 2 }] }"
+        },
+        "url": "http://127.0.0.1:8000/api/orders/"
+      }
+    },
+    {
+      "name": "Generate Bill",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/billing/generate/1/"
+      }
+    },
+    {
+      "name": "Pay Bill",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/billing/paid/1/"
+      }
+    }
+  ]
+}
